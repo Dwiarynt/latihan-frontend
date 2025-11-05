@@ -1,70 +1,91 @@
-# Getting Started with Create React App
+# latihan-frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Sebuah aplikasi front-end sederhana yang dibuat dengan Create React App untuk latihan.
 
-## Available Scripts
+## Ringkasan
 
-In the project directory, you can run:
+Project ini berisi aplikasi React (folder `src/`) dengan dependensi yang tercantum di `package.json`.
 
-### `npm start`
+Inti skrip yang tersedia (lihat juga `package.json`):
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- `npm install` — menginstal dependensi proyek.
+- `npm start` — menjalankan development server (React Scripts).
+- `npm run build` — membangun aplikasi untuk produksi ke folder `build`.
+- `npm test` — menjalankan test runner.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Cara menjalankan (Quick start)
 
-### `npm test`
+1. Pastikan Node.js (LTS) dan npm terpasang.
+2. Di direktori proyek, jalankan:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```powershell
+npm install
+npm start
+```
 
-### `npm run build`
+Buka http://localhost:3000 di browser ketika server berjalan.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Catatan untuk pengguna Windows/PowerShell:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- Jika muncul error saat menjalankan `npm start` di PowerShell seperti:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+	"File C:\\Program Files\\nodejs\\npm.ps1 cannot be loaded because running scripts is disabled on this system",
 
-### `npm run eject`
+	jalankan perintah ini di PowerShell untuk mengizinkan eksekusi skrip untuk pengguna saat ini:
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+	```powershell
+	Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned -Force
+	```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+	Alternatif yang lebih cepat: buka terminal `cmd.exe` dan jalankan `npm start` dari sana.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Troubleshooting: "Invalid options object... allowedHosts[0] should be a non-empty string"
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Jika saat menjalankan `npm start` Anda melihat pesan:
 
-## Learn More
+```
+Invalid options object. Dev Server has been initialized using an options object that does not match the API schema.
+ - options.allowedHosts[0] should be a non-empty string.
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Kemungkinan penyebab dan solusi cepat:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+1. Nilai kosong di konfigurasi dev-server
+- Periksa apakah ada file konfigurasi yang mengatur `allowedHosts` ke array yang berisi string kosong. Cari di repo dengan:
 
-### Code Splitting
+```powershell
+# cari kata 'allowedHosts' di proyek
+Select-String -Path . -Pattern "allowedHosts" -SimpleMatch -Recurse
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+- Jika ada file custom (mis. `webpackDevServer.config.js` atau konfigurasi dari `react-app-rewired` / `craco`) yang menetapkan `allowedHosts: ['']`, ubah menjadi `['localhost']` atau hapus entri yang kosong.
 
-### Analyzing the Bundle Size
+2. Variabel lingkungan kosong yang dipetakan ke allowedHosts
+- Bisa jadi skrip atau tool membaca variabel lingkungan yang kosong dan mengisinya. Pastikan tidak ada `ALLOWED_HOSTS`/`HOSTS` yang berisi string kosong.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+3. Workaround cepat: set `HOST` di `.env`
+- Di root proyek buat file `.env` dengan satu baris berikut untuk memastikan dev server bind ke host yang valid:
 
-### Making a Progressive Web App
+```
+HOST=localhost
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+Setelah itu jalankan kembali `npm start`.
 
-### Advanced Configuration
+4. Jika Anda menggunakan paket pihak ketiga yang memodifikasi konfigurasi Webpack (mis. `craco`, `react-app-rewired`) pastikan konfigurasi tersebut tidak menyuntikkan nilai kosong ke `allowedHosts`.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Jika langkah-langkah di atas tidak menyelesaikan masalah, jalankan `npm start` lalu salin dan kirim output lengkap error ke README atau ke issue tracker agar dapat dianalisis lebih lanjut.
 
-### Deployment
+## Struktur singkat proyek
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+- `public/` — aset statis dan `index.html`.
+- `src/` — kode sumber React (komponen, halaman, API helper).
+- `package.json` — skrip dan daftar dependensi.
 
-### `npm run build` fails to minify
+## Kontak / Catatan
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Jika Anda memerlukan bantuan lebih lanjut, kirim pesan berisi output error lengkap `npm start` dan file konfigurasi terkait (mis. `webpackDevServer.config.js`, pengaturan `craco`/`react-app-rewired` jika ada).
+
+---
+
+File ini dibuat/diubah agar dokumentasi sesuai dengan proyek latihan ini dan menambahkan langkah troubleshooting yang relevan.
